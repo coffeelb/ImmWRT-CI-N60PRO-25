@@ -3,7 +3,7 @@
 # Modified by coffeelb
 
 #CI项目
-name: PT1500-H01
+name: N60PRO
 
 #CI计划
 on:
@@ -64,9 +64,9 @@ jobs:
       fail-fast: false
       #max-parallel: 4
       matrix:
-        CONFIG: [PT1500-H01]
+        CONFIG: [N60PRO]
         REPO_INFO:
-          - {SOURCE: "crysister/rtl9617c-immortalwrt", BRANCH: "master"}
+          - {SOURCE: "chasey-dev/immortalwrt-mt798x-rebase", BRANCH: "25.12"}
 
     #调用公用编译核心WRT-CORE.yml
     uses: ./.github/workflows/WRT-CORE.yml

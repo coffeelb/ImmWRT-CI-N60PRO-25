@@ -229,12 +229,6 @@ jobs:
             echo "ccache_key=$WRT_CCACHE_KEY"
           } >> "$GITHUB_OUTPUT"
 
-          # 如果不存在 defconfig 则直接结束工作流
-          if [ ! -d "defconfig" ]; then
-            echo "defconfig directory not found, stopping workflow."
-            exit 0
-          fi
-
           # GitHub Action 移除国内下载源
           PROJECT_MIRRORS_FILE="./scripts/projectsmirrors.json"
           if [ -f "$PROJECT_MIRRORS_FILE" ]; then
@@ -529,7 +523,7 @@ jobs:
           tag_name: ${{env.WRT_CONFIG}}-${{env.WRT_INFO}}-${{env.WRT_BRANCH}}-${{env.WRT_DATE}}
           files: ./wrt/upload/*.*
           body: |
-            RTL9617C（${{env.WRT_CONFIG}}）固件，请按需刷入。
+            MT7986（${{env.WRT_CONFIG}}）固件，请按需刷入。
 
             源码：${{env.WRT_REPO}}
             分支：${{env.WRT_BRANCH}}

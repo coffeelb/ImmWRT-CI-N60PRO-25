@@ -1,16 +1,14 @@
-# ImmWRT-CI-RTL9617
+# ImmWRT-CI-N60PRO-25
 
 ## 支持机型
 
-所有机型均调用共用核心 [`WRT-CORE.yml`](.github/workflows/WRT-CORE.yml)，编译产物自动发布至 Releases：
+调用共用核心 [`WRT-CORE.yml`](.github/workflows/WRT-CORE.yml)，基于 [`chasey-dev/immortalwrt-mt798x-rebase`](https://github.com/chasey-dev/immortalwrt-mt798x-rebase)（`25.12` 分支）编译，产物自动发布至 Releases：
 
-| Workflow | 配置文件 | 目标设备 | 机型专属包 / 硬件说明 |
+| Workflow | 配置文件 | 目标设备 | 硬件与上游说明 |
 |---|---|---|---|
-| `PT1500-H01` | `Config/PT1500-H01.txt` | 友华 PT1500-H01 (2.5G) | `youhua_pt1500_h01_2p5g`，无电话口、无 USB |
-| `PT1500-H10` | `Config/PT1500-H10.txt` | 友华 PT1500-H10 (2.5G) | `youhua_pt1500_h10_2p5g`，含 FXS 电话口 + `luci-app-rtl9617c-fxs` + `rtl9617c-fxs-h248` + `rtl9617c-fxs-sip`（无 USB） |
-| `PT1570-H10-CT` | `Config/PT1570-H10-CT.txt` | 友华 PT1570-H10-CT (2.5G) | `youhua_pt1570_h10_ct_2p5g`，Wi-Fi 6 (`rtw89` + WFO) + FXS 电话口（含 `rtl9617c-fxs-h248` + `rtl9617c-fxs-sip`）+ USB 3.0（含 `kmod-usb-net-{rndis,cdc-ncm,cdc-eem}`） |
+| `N60PRO` | `Config/N60PRO.txt` | 磊科 NETCORE N60 Pro (MTK U-Boot layout) | `netcore_n60-pro-mtkuboot`（`mediatek/filogic`），MT7986A、Linux 6.12、MTK 闭源 `mt_wifi` + `warp` + `hnat` 硬件加速（`IMAGE_SIZE=117248k`） |
 
-> 上游 `target/linux/taurus/image/Makefile` 的 `DEVICE_PACKAGES` 会自动按机型并入 `omcproxy`、`rtl9617c-pon-control`、`rtl9617c-pe-offload`，以及对应机型的 `wpad-mbedtls` / `rtw89` / `wfo` 和 `audio-support` / `kmod-rtl9617c-fxs` / `rtl9617c-fxs-tools`。
+> 上游 `target/linux/mediatek/image/filogic-ext.mk` 的 `DEVICE_PACKAGES` 会自动并入 `kmod-usb3`、`automount`、`kmod-usb-ledtrig-usbport`；公共配置 `Config/GENERAL.txt` 启用 MT7986 闭源 Wi-Fi (`mt_wifi` / `warp` / `mtwifi-cfg-ucode`) 与 `luci-app-mtwifi-cfg`、`luci-app-eqos-mtk`、`luci-app-turboacc-mtk`。`v2ray-geoip` / `v2ray-geosite` 不默认写入 `GENERAL.txt`，启用或后装 `HONK` / `HonkGate` 时由依赖自动拉取。
 
 ---
 
@@ -23,16 +21,13 @@
 | 登录密码 | 无（空密码） |
 | 界面主题 / 语言 | `bootstrap` / 简体中文（`zh_Hans`） |
 | 时区 | `Asia/Shanghai` |
-| CPU 默认调频 | `schedutil`，`400–1200 MHz`（`Scripts/Settings.sh` 写入首启脚本 `93-rtl9617c-cpu-default`） |
 
 ---
 
 ## 致谢
 
 - [`VIKINGYFY/CloseWRT-CI`](https://github.com/VIKINGYFY/CloseWRT-CI) — 本仓库 CI 框架上游
-- [`crysister/rtl9617c-immortalwrt`](https://github.com/crysister/rtl9617c-immortalwrt) — RTL9617C 原生 ImmortalWrt 主树（Linux 6.18）
-- [`crysister/rtl9617c-packages`](https://github.com/crysister/rtl9617c-packages) & [`crysister/rtl9617c-toys`](https://github.com/crysister/rtl9617c-toys) — RTL9617C 全套硬件卸载、PON/PE/QoS-v2/FXS/WFO 与温度挂件
-- [`dhxdltx/Actions-OpenWrt-RTL9617C`](https://github.com/dhxdltx/Actions-OpenWrt-RTL9617C) — 部分内核模块与 `rtl9617c-fxs-h248` 配置选型参考
+- [`chasey-dev/immortalwrt-mt798x-rebase`](https://github.com/chasey-dev/immortalwrt-mt798x-rebase) — MT798x 25.12 闭源驱动上游源码
 - [`VIKINGYFY/packages`](https://github.com/VIKINGYFY/packages) — `luci-app-wolultra`
 
 ## License
